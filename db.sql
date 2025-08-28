@@ -1,0 +1,16 @@
+CREATE DATABASE tarefasdb;
+USE tarefasdb;
+
+CREATE TABLE users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(50) UNIQUE NOT NULL,
+  password VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE tasks (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  id_user INT NOT NULL,
+  title VARCHAR(100) NOT NULL,
+  state TINYINT(1) DEFAULT 0,
+  FOREIGN KEY (id_user) REFERENCES users(id)
+);
